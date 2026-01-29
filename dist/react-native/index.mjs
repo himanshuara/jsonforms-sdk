@@ -794,23 +794,23 @@ var styles9 = StyleSheet9.create({
 });
 
 // src/react-native/renderers/index.ts
-var textInputTester = rankWith(1, scopeEndsWith("text"));
+var textInputTester = rankWith(5, scopeEndsWith("text"));
 var TextInputControl = withJsonFormsControlProps(TextInputRenderer);
-var numberInputTester = rankWith(1, scopeEndsWith("number"));
+var numberInputTester = rankWith(5, scopeEndsWith("number"));
 var NumberInputControl = withJsonFormsControlProps(NumberInputRenderer);
-var radioGroupTester = rankWith(2, scopeEndsWith("radio"));
+var radioGroupTester = rankWith(5, scopeEndsWith("radio"));
 var RadioGroupControl = withJsonFormsControlProps(RadioGroupRenderer);
-var checkboxTester = rankWith(2, scopeEndsWith("checkbox"));
+var checkboxTester = rankWith(5, scopeEndsWith("checkbox"));
 var CheckboxControl = withJsonFormsControlProps(CheckboxRenderer);
-var selectTester = rankWith(2, scopeEndsWith("select"));
+var selectTester = rankWith(5, scopeEndsWith("select"));
 var SelectControl = withJsonFormsControlProps(SelectRenderer);
-var datePickerTester = rankWith(2, scopeEndsWith("date"));
+var datePickerTester = rankWith(5, scopeEndsWith("date"));
 var DatePickerControl = withJsonFormsControlProps(DatePickerRenderer);
-var labelTester = rankWith(1, (uischema) => uischema.type === "Label");
+var labelTester = rankWith(5, (uischema) => uischema.type === "Label");
 var LabelControl = LabelRenderer;
-var groupTester = rankWith(1, (uischema) => uischema.type === "Group");
+var groupTester = rankWith(5, (uischema) => uischema.type === "Group");
 var GroupControl = GroupRenderer;
-var categorizationTester = rankWith(1, (uischema) => uischema.type === "Categorization");
+var categorizationTester = rankWith(5, (uischema) => uischema.type === "Categorization");
 var CategorizationControl = CategorizationRenderer;
 var reactNativeRenderers = [
   { tester: textInputTester, renderer: TextInputControl },

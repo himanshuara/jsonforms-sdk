@@ -1,8 +1,7 @@
-import { LayoutProps, UISchemaElement } from '@jsonforms/core';
-import { JsonForms, withJsonFormsLayoutProps } from '@jsonforms/react';
+import { DispatchRenderer, LayoutProps, UISchemaElement } from '@jsonforms/core';
+import { withJsonFormsLayoutProps } from '@jsonforms/react';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { reactNativeRenderers } from './index';
 
 const CategorizationRendererComponent = ({
   uischema,
@@ -10,7 +9,6 @@ const CategorizationRendererComponent = ({
   path,
   enabled,
   visible,
-  renderers = reactNativeRenderers,
 }: LayoutProps) => {
   if (!visible) {
     return null;
@@ -49,11 +47,10 @@ const CategorizationRendererComponent = ({
       </ScrollView>
       <View style={styles.content}>
         {categorizationElement.elements?.[activeCategory] && (
-          <JsonForms
-            schema={schema}
+          <DispatchRenderer
             uischema={categorizationElement.elements[activeCategory]}
-            data={{}}
-            renderers={renderers}
+            schema={schema}
+            path={path}
           />
         )}
       </View>

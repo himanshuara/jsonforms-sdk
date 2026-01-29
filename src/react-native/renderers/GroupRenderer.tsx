@@ -1,7 +1,6 @@
-import { LayoutProps, UISchemaElement } from '@jsonforms/core';
-import { JsonForms, withJsonFormsLayoutProps } from '@jsonforms/react';
+import { DispatchRenderer, LayoutProps, UISchemaElement } from '@jsonforms/core';
+import { withJsonFormsLayoutProps } from '@jsonforms/react';
 import { StyleSheet, Text, View } from 'react-native';
-import { reactNativeRenderers } from './index';
 
 const GroupRendererComponent = ({
   uischema,
@@ -9,7 +8,6 @@ const GroupRendererComponent = ({
   path,
   enabled,
   visible,
-  renderers = reactNativeRenderers,
 }: LayoutProps) => {
   if (!visible) {
     return null;
@@ -24,12 +22,11 @@ const GroupRendererComponent = ({
       )}
       <View style={styles.groupContent}>
         {groupElement.elements?.map((element: UISchemaElement, index: number) => (
-          <JsonForms
+          <DispatchRenderer
             key={index}
-            schema={schema}
             uischema={element}
-            data={{}}
-            renderers={renderers}
+            schema={schema}
+            path={path}
           />
         ))}
       </View>

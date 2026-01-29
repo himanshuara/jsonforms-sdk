@@ -1,6 +1,6 @@
-import { JsonForms } from '@jsonforms/react';
 import React from 'react';
 import { JsonFormsProps } from '../types';
+import { JsonFormsNative } from './JsonFormsNative';
 import { reactNativeRenderers } from './renderers';
 
 export const JsonFormsReactNative: React.FC<JsonFormsProps> = ({
@@ -20,7 +20,7 @@ export const JsonFormsReactNative: React.FC<JsonFormsProps> = ({
   );
 
   return (
-    <JsonForms
+    <JsonFormsNative
       schema={schema}
       uischema={uischema}
       data={data}
